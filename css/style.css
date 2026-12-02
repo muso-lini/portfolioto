@@ -1,0 +1,132 @@
+:root{
+    --paper:#EEF0F3; --ink:#1A2030; --blue:#2A48F5; --yellow:#5b091c8e; --mute:#5C6475; --line:rgba(42,72,245,.16); --ye: rgba(255, 210, 63, 1);
+    --font:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font); color:var(--ink); background:var(--paper);
+    font-size:1.0625rem; line-height:1.55;
+    /* Layout-Raster als Hintergrund: 12 Spalten, wie in InDesign eingeblendet */
+    background-image:repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px calc(100%/12));
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+  header.top{display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-weight:700}
+  header.top nav{display:flex;gap:1.5rem}
+  header.top a{text-decoration:none}
+  header.top a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* Hero: der Name ist die Grafik */
+  .hero{padding:clamp(3rem,10vw,8rem) 0 clamp(3rem,8vw,6rem)}
+  .hero h1{font-size:clamp(3.2rem,12vw,10rem);line-height:.9;font-weight:800;letter-spacing:-.04em}
+  .hero h1 span{display:block;color:var(--blue)}
+  .hero p{max-width:34rem;margin-top:2rem;font-size:1.25rem}
+  .badge{display:inline-block;margin-top:1.5rem;padding:.5rem 1rem;background:var(--yellow);font-weight:700;border-radius:2px}
+
+  h2{font-size:clamp(1.8rem,4vw,2.75rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:2rem}
+  section{padding:clamp(2.5rem,6vw,5rem) 0}
+
+  /* Projekte */
+  .project{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:1.5rem;
+    margin-bottom:clamp(6rem,14vw,12rem);
+    align-items:start
+    }
+  
+.project figure{
+    grid-column:1 / span 7;
+
+    aspect-ratio:4/3;
+    overflow:hidden;
+    position:relative}
+
+.project figure img{
+  width:100%; height:100%;
+  object-fit:contain;
+  padding:5%;
+  position:absolute; inset:0;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.25));
+}
+  .project:nth-child(even) figure{grid-column:6 / span 7;grid-row:1;background:var(--ink)}
+  .project:nth-child(even) .info{grid-column:1 / span 5;grid-row:1}
+  .info{grid-column:8 / span 5;padding-top:.5rem; padding-bottom: .75rem;}
+  .info h3{font-size:1.75rem;line-height:1.15;letter-spacing:-.01em;margin-bottom:.75rem}
+  .info dl{margin-top:1.25rem;border-top:2px solid var(--ink)}
+  .info dt{font-weight:700;margin-top:.75rem}
+  .info dd{color:var(--mute)}
+
+.more{
+  grid-column:1 / -1;
+  grid-row:2;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:1.5rem;
+}
+.project .more figure{
+  grid-row:auto;
+  ;
+}
+.more--img--ink figure{
+  background:var(--ink);
+}
+.more--img--mute figure{
+  background:var(--yellow);
+}
+.figure--img--mute{
+  background:var(--yellow);
+}
+
+.figure--img--ink{
+  background:var(--ink);
+
+}
+
+/* две горизонтальные: каждая на половину ширины */
+.more--wide figure{aspect-ratio:4/3}
+.more--wide figure:nth-child(1){grid-column:1 / span 6}
+.more--wide figure:nth-child(2){grid-column:7 / span 6}
+
+/* две вертикальные: уже, справа остаётся воздух */
+.more--tall figure{aspect-ratio:3/4}
+.more--tall figure:nth-child(1){grid-column:1 / span 6}
+.more--tall figure:nth-child(2){grid-column:7 / span 6}
+
+@media (max-width:760px){
+  .more--wide{grid-template-columns:1fr}
+  .more--wide figure:nth-child(1),
+  .more--wide figure:nth-child(2){grid-column:auto}
+
+  .more--tall{grid-template-columns:1fr 1fr}
+  .more--tall figure:nth-child(1),
+  .more--tall figure:nth-child(2){grid-column:auto}
+}
+
+  /* Über mich */
+  .about{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
+  .about .text{grid-column:1 / span 6}
+  .about .skills{grid-column:8 / span 5}
+  .skills ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+  .skills li{border:2px solid var(--ink);padding:.25rem .75rem;border-radius:99px;font-weight:700}
+  .skills h3{margin:1.5rem 0 .75rem;font-size:1.1rem}
+  .skills h3:first-child{margin-top:0}
+
+  /* Kontakt */
+  .contact{background:var(--ink);color:var(--paper)}
+  .contact h2{font-size:clamp(2.2rem,7vw,5rem)}
+  .contact a.mail{font-size:clamp(1.2rem,3vw,2rem);font-weight:700;color:var(--ye)}
+  .contact .links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .btn{display:inline-block;padding:.75rem 1.25rem;background:var(--ye);color:var(--ink);font-weight:800;text-decoration:none;border-radius:2px}
+  .btn:hover{background:#fff}
+  footer{padding:1.5rem 0;color:var(--mute);font-size:.9rem}
+
+  @media (max-width:760px){
+    .project,.about{display:block}
+    .project figure,.project:nth-child(even) figure{margin-bottom:1rem}
+    .about .skills{margin-top:2rem}
+    header.top nav{gap:1rem}
+  }
